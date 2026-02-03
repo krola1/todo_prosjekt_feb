@@ -2,11 +2,11 @@ import { useTodo } from "../context/TodoContext";
 import TodoItem from "./TodoItem";
 
 export default function TodoList() {
-  const { todos } = useTodo();
+  const { visibleTodos } = useTodo();
   return (
     <>
       <ul style={{ listStyle: "none" }}>
-        {todos.map((item) => (
+        {visibleTodos.map((item) => (
           <TodoItem key={item.id} {...item} />
         ))}
       </ul>

@@ -12,6 +12,7 @@ export const useTodo = () => useContext(TodoContext);
 
 export const TodoProvider = ({ children }) => {
   const [todos, setTodos] = useState([]);
+  const [filter, setFilter] = useState("all"); // done/active
 
   /// checks if text is not an ampty string
   // adds a new object to the end of the array
@@ -42,8 +43,23 @@ export const TodoProvider = ({ children }) => {
     );
   };
 
+  /// creates an array based on filter status
+  const visibleTodos =
+    filter == "active"
+      ? todos.filter((item) => !item.done)
+      : filter === "done"
+        ? todos.filter((item) => item.done)
+        : todos;
+
   /// object for values
-  const providerObj = { todos, addTodo, deleteTodo, toggleTodo };
+  const providerObj = {
+    todos,
+    visibleTodos,
+    setFilter,
+    addTodo,
+    deleteTodo,
+    toggleTodo,
+  };
   return (
     <TodoContext.Provider value={providerObj}>{children}</TodoContext.Provider>
   );
