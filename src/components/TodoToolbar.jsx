@@ -1,7 +1,7 @@
 import { useTodo } from "../context/TodoContext";
 
 export default function TodoToolbar() {
-  const { filter, setFilter } = useTodo();
+  const { filter, setFilter, removeCompleted } = useTodo();
   return (
     <>
       <select value={filter} onChange={(e) => setFilter(e.target.value)}>
@@ -10,7 +10,7 @@ export default function TodoToolbar() {
         <option value="done">Completed</option>
       </select>
 
-      <button>Remove completed </button>
+      <button onClick={removeCompleted}>Remove completed </button>
     </>
   );
 }

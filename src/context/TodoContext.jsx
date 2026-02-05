@@ -43,6 +43,11 @@ export const TodoProvider = ({ children }) => {
     );
   };
 
+  //removes completed
+  const removeCompleted = () => {
+    setTodos((prev) => prev.filter((item) => !item.done));
+  };
+
   /// creates an array based on filter status
   const visibleTodos =
     filter == "active"
@@ -59,6 +64,7 @@ export const TodoProvider = ({ children }) => {
     addTodo,
     deleteTodo,
     toggleTodo,
+    removeCompleted,
   };
   return (
     <TodoContext.Provider value={providerObj}>{children}</TodoContext.Provider>
